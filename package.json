@@ -77,7 +77,7 @@
     "pg": "^8.11.3",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "react-router-dom": "7.18.3",
+    "react-router-dom": "7.18.7",
     "reflect-metadata": "^0.2.2",
     "stream-json": "3.9.0",
     "typeorm": "^0.3.20",
@@ -118,7 +118,8 @@
     "unrs-resolver@1.12.2": true
   },
   "overrides": {
-    "uuid": "14.0.0",
-    "js-yaml": "4.3.2"
+    "js-yaml": "4.3.2",
+    "unzipper": "0.12.5",
+    "uuid": "14.0.0"
   }
 }
