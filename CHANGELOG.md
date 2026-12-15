@@ -1,5 +1,58 @@
 # Changelog
 
+## [0.8.0] - 2026-12-15
+
+### ✨ Major New Features
+
+- **Quotes are now stored in the database** with full version history. A new
+quote task (on the Tasks page) fetches quotes into the database, and each quote now has a version list and
+version details dialog, like licenses and transactions. Quotes and quote details
+can be exported as JSON.
+- **Slack notifications for quotes**, posted to a new configurable quotes channel.
+- **Forge 0% take rate promotion**: each Forge app can now be given a promo start and
+end date (inclusive), during which Forge Cloud sales are calculated with a 0% take rate.
+DC/Server and pre-migration Connect sales are not affected. The Apps page now uses an
+"Edit App Data" dialog in place of inline editing.
+- **Updated Cloud take rates** for the 2026-10-01 rate change: Forge apps move from 16% to
+17%, and Connect apps from 20% to 25%.
+- **Multi-instance licenses and transactions** are called out in the license and
+transaction lists, linked to each other, and show their related entitlement numbers.
+- **Apportionment Excel export**, with a pivot tab shown first, a detail breakout by
+app/hosting/year, a year-apportionment sort, and additional reconciliation fields
+(purchase date, transaction created/updated dates, Marketplace invoice).
+
+#### Other
+
+- The license, transaction and quote version lists now show the old and new values of
+each changed field, not just the field names.
+- Transactions are flagged as exceptions when a refund is issued more than 30 days
+after the purchase.
+- Slack: new "Skip $0 sales" option to omit $0.00 sales from sales notifications.
+Refunds and downgrades are still posted.
+- Slack: new "Evaluation Site URL Filter (regex)" option to post only new evaluations
+whose cloud site hostname matches the pattern, such as to skip bug bounty sites.
+An invalid regex posts all evaluations and logs an error.
+- Quote lines and schedules are sorted, and the Quotes page shows both the local and
+Atlassian creation dates, plus a new "Product Platform" column.
+
+### 🐛 Bug Fixes
+
+- Fix automatic population of Solutions Partner discounts with the REST API v3.
+- Fix apportionment of payments made for free licenses (such as during a grandfathering
+window), which were previously dropped.
+- Fix apportionment for transactions with zero days of maintenance, and of overlap
+pricing for transactions that are not upgrades or downgrades.
+- Fix the estimated price of refunds of overlapping transactions.
+- Fix license column visibility.
+- Scrolling back/forward in tables no longer resets the scroll position, and table
+footers no longer scroll horizontally.
+- Fix a layout shift on the Tasks page when a task starts or ends.
+
+### 🔒 Security
+
+- Upgrade vite for CVE-2026-140097 (RCE), plus js-yaml, stream-json, react-router-dom
+and other dependencies for reported vulnerabilities.
+
 ## [0.7.0] - 2026-06-15
 
 ### ✨ Major New Features
